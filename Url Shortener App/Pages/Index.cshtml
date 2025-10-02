@@ -1,0 +1,26 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "URL Kısaltma";
+}
+
+<h2>URL Kısaltma</h2>
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="OriginalUrl" class="form-label">Orijinal URL</label>
+        <input asp-for="OriginalUrl" class="form-control" />
+        <span asp-validation-for="OriginalUrl"
+              class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Kısalt</button>
+</form>
+@if (!string.IsNullOrEmpty(Model.ShortUrlResult))
+{
+    <div class="alert alert-success mt-3">
+        Kısa URL: <a href="@Model.ShortUrlResult" target="_blank">@Model.ShortUrlResult</a>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

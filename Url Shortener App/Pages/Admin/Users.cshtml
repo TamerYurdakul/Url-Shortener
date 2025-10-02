@@ -1,0 +1,32 @@
+@page
+@model Url_Shortener_App.Pages.Admin.UsersModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{
+    ViewData["Title"] = "Kullanıcılar";
+}
+
+<h2>Kullanıcılar</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Link Sayısı</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model.Users)
+    {
+        <tr>
+            <td>@u.Email</td>
+            <td>@u.LinkCount</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" asp-page="/Admin/UserLinks" asp-route-id="@u.UserId">Linkler</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+ </table>
+
+

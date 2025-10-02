@@ -1,0 +1,46 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# Rider/JetBrains
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Node/Client libs (generated via libman or similar)
+**/wwwroot/lib/
+
+# Secrets (do not commit local secrets files)
+secrets.json
+appsettings.*.local.json
+
+# ASP.NET Core scaffolding cache
+.scaffolding/
+
+# Generated static web assets
+**/obj/Debug/**/scopedcss/
+**/obj/**/staticwebassets/**
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+**/packages/
+
+# EF Core Migrations design-time
+**/Migrations/*.Designer.cs
+**/Migrations/*Snapshot.cs

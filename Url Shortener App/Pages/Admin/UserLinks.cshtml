@@ -1,0 +1,40 @@
+@page "{id}"
+@model Url_Shortener_App.Pages.Admin.UserLinksModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{
+    ViewData["Title"] = "Kullanıcı Linkleri";
+}
+
+<h2>Kullanıcı Linkleri</h2>
+
+<p><strong>Kullanıcı:</strong> @Model.UserEmail</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Kısa</th>
+            <th>Orijinal</th>
+            <th>Tıklanma</th>
+            <th>Son Erişim</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td><a href="@item.Short" target="_blank">@item.Short</a></td>
+            <td><a href="@item.Original" target="_blank">@item.Original</a></td>
+            <td>@item.Clicks</td>
+            <td>@(item.LastAccessedAt?.ToLocalTime().ToString("g"))</td>
+            <td>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id" onsubmit="return confirm('Silinsin mi?');">
+                    <button class="btn btn-sm btn-danger">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+ </table>
+
+
